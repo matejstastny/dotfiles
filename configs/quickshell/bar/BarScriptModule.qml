@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -41,15 +42,15 @@ Item {
         stdout: SplitParser {
             onRead: data => {
                 try {
-                    const parsed = JSON.parse(data)
-                    root.text = parsed.text || ""
-                    root.tooltip = parsed.tooltip || ""
-                    root.statusClass = parsed.class || ""
-                    root.title = parsed.title || ""
-                    root.headline = parsed.headline || ""
-                    root.lines = parsed.lines || []
+                    const parsed = JSON.parse(data);
+                    root.text = parsed.text || "";
+                    root.tooltip = parsed.tooltip || "";
+                    root.statusClass = parsed.class || "";
+                    root.title = parsed.title || "";
+                    root.headline = parsed.headline || "";
+                    root.lines = parsed.lines || [];
                 } catch (e) {
-                    root.text = ""
+                    root.text = "";
                 }
             }
         }
@@ -59,13 +60,16 @@ Item {
         id: label
         anchors.centerIn: parent
         text: root.text
-        color: root.statusClass === "recording" ? Theme.rose
-             : (root.active ? Theme.purple : Theme.dim)
+        color: root.statusClass === "recording" ? Theme.rose : (root.active ? Theme.purple : Theme.dim)
         font.pixelSize: Theme.barFontSize
         font.family: Theme.fontMono
         font.weight: Font.Normal
 
-        Behavior on color { ColorAnimation { duration: Theme.transitionDuration } }
+        Behavior on color {
+            ColorAnimation {
+                duration: Theme.transitionDuration
+            }
+        }
     }
 
     MouseArea {

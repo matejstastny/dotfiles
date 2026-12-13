@@ -14,7 +14,7 @@ Item {
         anchors.fill: parent
         acceptedButtons: Qt.NoButton
         onWheel: wheel => {
-            Hyprland.dispatch(wheel.angleDelta.y > 0 ? "workspace e-1" : "workspace e+1")
+            Hyprland.dispatch(wheel.angleDelta.y > 0 ? "workspace e-1" : "workspace e+1");
         }
     }
 
@@ -36,7 +36,11 @@ Item {
                 border.width: modelData.focused ? 0 : 1
                 border.color: Theme.muted
 
-                Behavior on color { ColorAnimation { duration: 120 } }
+                Behavior on color {
+                    ColorAnimation {
+                        duration: 120
+                    }
+                }
 
                 Text {
                     anchors.centerIn: parent

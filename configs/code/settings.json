@@ -169,6 +169,8 @@
         "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.qrc": "default",
         "*.qrc": "qt-core.qrcEditor"
     },
+    "qt-qml.qmlls.customExePath": "/usr/bin/qmlls",
+    "qt-qml.doNotAskForQmllsDownload": true,
     "qt-core.additionalQtPaths": [
         {
             "name": "Qt-6.10.2-linux-g++-arm64_from_PATH",

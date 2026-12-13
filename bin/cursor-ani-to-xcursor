@@ -4,11 +4,6 @@ import sys
 from win2xcur.parser import open_blob
 from win2xcur.writer.x11 import to_x11
 
-# windows .ani/.cur files only ever embed one native resolution - hyprland
-# (and every other xcursor consumer) can't scale that up or down on its own,
-# it just renders the single size it finds. real multi-size xcursor themes
-# (bibata, breezex, ...) ship a resampled copy of every shape at each of
-# these nominal sizes so the requested size actually has something to pick.
 SIZES = [16, 20, 22, 24, 28, 32, 40, 48, 56, 64, 72, 80, 88, 96]
 
 

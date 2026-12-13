@@ -1,0 +1,12 @@
+[Unit]
+Description=jellyfin playback as discord rich presence
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/dotfiles/scripts/jellyfinpresence.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,4 +1,22 @@
 [
+    // move
+    {
+        "key": "ctrl+up",
+        "command": "cursorTop"
+    },
+    {
+        "key": "ctrl+down",
+        "command": "cursorBottom"
+    },
+    {
+        "key": "ctrl+left",
+        "command": "cursorHome"
+    },
+    {
+        "key": "ctrl+right",
+        "command": "cursorEnd"
+    },
+
     // Sidebar --------------------------------------------------------------------------
     {
         "key": "ctrl+d",

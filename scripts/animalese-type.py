@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#@ animal crossing style blip sound on every keystroke, system-wide
+#@ animal crossing style blip
 
 import asyncio
 import random

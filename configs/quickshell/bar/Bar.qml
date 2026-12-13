@@ -3,9 +3,6 @@ import Quickshell.Services.Mpris
 import Quickshell
 import "../"
 
-// content only - the bar has no surface of its own any more. it is the top side
-// of the frame in Surface's blob field, so the slab you see behind these modules
-// is drawn by the same shader as the screen outline and every drawer
 Item {
     id: root
 
@@ -165,9 +162,7 @@ Item {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
-            text: !root.activePlayer ? "" : (root.activePlayer.trackArtist
-                ? root.activePlayer.trackTitle + "  ·  " + root.activePlayer.trackArtist
-                : root.activePlayer.trackTitle)
+            text: !root.activePlayer ? "" : (root.activePlayer.trackArtist ? root.activePlayer.trackTitle + "  ·  " + root.activePlayer.trackArtist : root.activePlayer.trackTitle)
             color: Theme.dim
             font.pixelSize: Theme.barFontSize - 1
             font.family: Theme.fontMono

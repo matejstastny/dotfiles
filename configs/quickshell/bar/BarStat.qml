@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import "../"
 import "../common"
@@ -17,8 +19,6 @@ Item {
     property alias popoutItem: popout
     property real popoutProgress: hovered ? 1 : 0
 
-    // the row that holds these is anchored to the bar's top edge, so the bar's
-    // bottom edge in local coords is just the bar height less our own offset
     readonly property real barBottom: Theme.barHeight - root.y
 
     implicitWidth: rowContent.implicitWidth + 8

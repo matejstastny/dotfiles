@@ -12,12 +12,8 @@ output="$2"
 cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-thumbs"
 mkdir -p "$cache_dir"
 
-# grow the new wallpaper out of a circle centred on the cursor, falling back
-# to the screen centre when hyprland can't be asked
 transition_pos=center
 if cursor=$(hyprctl -j cursorpos 2>/dev/null) && mon=$(hyprctl -j monitors 2>/dev/null); then
-	# awww reads integers as pixels and floats as fractions, so the clamp keeps
-	# both components strictly fractional
 	transition_pos=$(jq -nr --argjson c "$cursor" --argjson m "$mon" '
 		def clamp: [[., 0.001] | max, 0.999] | min;
 		($m[] | select(.focused)) as $f
@@ -37,8 +33,6 @@ awww_args=(
 )
 [ -n "$output" ] && awww_args+=(-o "$output")
 
-# bounded so a dead awww-daemon fails loudly instead of hanging forever -
-# live wallpapers in particular must not block on it
 await_awww() {
 	local tries=0
 	until awww query &>/dev/null; do
@@ -62,8 +56,6 @@ if [ "$("$bin_dir/wallpaper-kind.sh" "$path")" != live ]; then
 	exec awww img "$path" "${awww_args[@]}"
 fi
 
-# stills first: gives an instant frame while mpv spins up, and leaves a
-# matching fallback on the background layer if mpvpaper ever dies
 poster="$cache_dir/$(basename "$path").poster.jpg"
 if [ ! -f "$poster" ] || [ "$path" -nt "$poster" ]; then
 	ffmpeg -y -v error -i "$path" -frames:v 1 -vf "scale='min(2560,iw)':-2" "$poster"

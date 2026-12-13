@@ -46,7 +46,7 @@ for p in vscode_paths:
 if vscode_paths:
     existing = set()
     with open(history_file) as f:
-        existing = {l.strip() for l in f}
+        existing = {l.strip() for l in f}  # noqa: E741
     new_entries = [p for p in vscode_paths if p not in existing]
     if new_entries:
         with open(history_file, "a") as f:
